@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173/tripwire-web/ (the path matters because of the `base` setting in `vite.config.js`). The first load downloads the speech model, so wait for the status line to say "Ready". After that it keeps working if you turn off the wifi, because the model is cached and everything runs in the tab.
+Then open http://localhost:5173/tripwire-web/. The first load downloads the speech model, so wait for the status line to say "Ready". After that it keeps working if you turn off the wifi, because the model is cached and everything runs in the tab.
 
 Other commands:
 
