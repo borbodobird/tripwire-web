@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-panel: #f5f5f7;
+  --color-line: #d2d2d7;
+  --color-accent: #0a5bd3;
+  --color-accent-dark: #0847a6;
+  --color-danger-soft: #fdecea;
+  --color-danger-line: #f1c0bb;
+  --color-danger-ink: #5f1812;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes buzz {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.wave-a,
+.wave-b,
+.wave-c {
+  animation: ring 1.6s ease-in-out infinite;
+}
+
+.wave-b {
+  animation-delay: 0.25s;
+}
+
+.wave-c {
+  animation-delay: 0.5s;
+}
+
+.phone-buzz {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: buzz 0.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-a,
+  .wave-b,
+  .wave-c,
+  .phone-buzz {
+    animation: none;
+  }
+}
