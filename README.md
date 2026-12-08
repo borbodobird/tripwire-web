@@ -2,11 +2,11 @@
 
 A web page that listens to a phone call on your own computer and warns you when the call sounds like a scam. The speech model runs inside the browser tab, so the audio never gets uploaded anywhere.
 
-Live site: `https://YOUR-USERNAME.github.io/tripwire-web/` (fill this in after you deploy)
+Live site: [https://borbodobird.github.io/tripwire-web/](https://borbodobird.github.io/tripwire-web/)
 
 ## About this project
 
-I made Tripwire for the PennApps Edge AI track to find out whether a scam-call warning could run entirely in the browser, so a private phone call never has to be sent to anyone's server. [Add your own reason here, for example someone you know who got a call like this.] For the look, I kept the page to one calm column: a small label, a big title, one sentence of explanation and two buttons, with lots of empty space. I followed the way Apple's home page gives each section a short headline, one supporting sentence and a couple of plain actions. The small desk drawing shows sound waves while it is listening and a buzzing red phone when it hears a scam, and red is used only for warnings.
+I made Tripwire to find out whether a scam-call warning could run entirely in the browser, so a private phone call never has to be sent to anyone's server. The reason I spent my time to build this project is to be able to protect adults, specifically elder adults such as my grandma, from being victim to scam calls and fraud. People like my grandma, who aren't good at technology or speaking English, are very prone to one miss click from losing their life savings, so I wanted to do my part and help out the elders who have to deal with scam calls. Likewise, I was appalled to learn that the financial loss for such crimes was over $7.7B in 2025. Typically, criminals contact their elderly victims online, extract sensitive information, and then drain their life savings. (https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions). To battle these problems at once, I created TripWire. On the website, the small desk drawing shows sound waves while it is listening and a buzzing red phone when it hears a scam, and red is used only for warnings.
 
 ## What it does
 
@@ -33,14 +33,6 @@ npm run build     makes the dist folder
 npm run preview   serves the built site
 npm test          runs the unit tests
 ```
-
-## Put it on GitHub Pages
-
-1. Make a public repo named `tripwire-web` and push this folder to the `main` branch.
-2. In the repo go to Settings, then Pages, and set Source to "GitHub Actions".
-3. The workflow in `.github/workflows/deploy.yml` builds the site and publishes it. Watch it in the Actions tab.
-
-If you name the repo something else, change `base` in `vite.config.js` to match.
 
 ## How it works
 
@@ -70,7 +62,7 @@ The page shows how long the last phrase took to transcribe. Add `?dtype=fp32` to
 
 ## How I built it
 
-Write this part yourself, in your own words: what you wrote, what tools you used (including any AI tools), what was hard, and what you learned.
+I built this project by designing the 10-category weighted scam classifier (`scamCheck.js`), the pause-based audio segmenter (`segmenter.js`), and the animated desk UI (`Desk.jsx`) using React, Vite, and Tailwind CSS. For the speech recognition and cryptography part of the website, I integrated Hugging Face's Transformers.js (`Xenova/whisper-tiny.en`) and `@noble/post-quantum` (`ML-KEM-768` + `AES-GCM`), using AI tools to help scaffold boilerplate code and debug Web Worker setups. The hardest part was keeping the browser tab responsive while capturing 16 kHz microphone audio and running Whisper inference simultaneously, which I solved by isolating audio capture in an `AudioWorklet` (`processor.js`) and moving transcription off the main thread into `worker.js`. Through building this, I learned how 8-bit ONNX quantization (`q8` vs. `fp32`) and compact rule-based classifiers make real-time, private edge AI practical inside a standard web browser.
 
 ## Credits
 
